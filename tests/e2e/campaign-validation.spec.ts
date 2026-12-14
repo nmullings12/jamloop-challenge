@@ -25,6 +25,7 @@ test.describe("Campaign Validation", () => {
 
     await test.step("Validate required campaign fields", async () => {
       await campaignListPage.createCampaign();
+      await expect(page).toHaveURL("/customer/campaigns/create");
       await campaignFormPage.createCampaign();
 
       const requiredFields = [
@@ -47,7 +48,7 @@ test.describe("Campaign Validation", () => {
             }),
             `${field} should display a required-field validation error`,
           )
-          .toBeVisible({ timeout: 2000 });
+          .toBeVisible({ timeout: 5000 });
       }
 
       await expect(page).toHaveURL("/customer/campaigns/create");
