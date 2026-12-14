@@ -15,6 +15,11 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/playwright/.cache/
+/playwright/.auth/
+/blob-report/
 
 # next.js
 /.next/
